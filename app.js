@@ -655,7 +655,7 @@ document.addEventListener('click', async (e) => {
     try {
       if (act === 'login') { await store.signIn(email, pw); S.loginMsg = ''; }
       else { const r = await store.signUp(email, pw); S.loginMsg = r === 'confirm' ? 'Account aangemaakt. Bevestig via de link in je mail en log daarna hier in.' : ''; }
-    } catch (err) { S.loginMsg = /invalid login/i.test(err.message) ? 'E-mail of wachtwoord klopt niet.' : /not confirmed/i.test(err.message) ? 'Bevestig eerst je e-mailadres via de link in je mail.' : 'Lukt niet: ' + err.message; }
+    } catch (err) { S.loginMsg = /invalid login/i.test(err.message) ? 'E-mail of wachtwoord klopt niet. Nog geen account? Tik dan op "Nieuw account aanmaken" (de grijze knop), niet op Inloggen.' : /already registered|already exists/i.test(err.message) ? 'Dit e-mailadres heeft al een account. Tik op Inloggen.' : /password/i.test(err.message) ? 'Wachtwoord niet sterk genoeg: ' + err.message : /not confirmed/i.test(err.message) ? 'Bevestig eerst je e-mailadres via de link in je mail.' : 'Lukt niet: ' + err.message; }
     render(true); return;
   }
   if (act === 'start') { openPlayer(null); return; }
