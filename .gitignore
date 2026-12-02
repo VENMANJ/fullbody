@@ -1,0 +1,3 @@
+# Geen persoonlijke data in de openbare repo
+*.json
+!manifest.webmanifest

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fullbody</title>
+<meta name="theme-color" content="#1b1d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Fullbody">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="eyebrow">HUP Mierlo · Fullbody</span><h1 id="title">Vandaag</h1></div>
+    <label class="eyebrow" for="date">Training van<br><input type="date" id="date"></label>
+  </header>
+  <div class="st" id="status" role="status"></div>
+  <main id="main"><div class="empty">Laden…</div></main>
+</div>
+<nav id="tabs"><div role="tablist">
+  <button role="tab" data-tab="home" aria-selected="true">Vandaag</button>
+  <button role="tab" data-tab="prog" aria-selected="false">Progressie</button>
+  <button role="tab" data-tab="body" aria-selected="false">Lichaam</button>
+  <button role="tab" data-tab="more" aria-selected="false">Meer</button>
+</div></nav>
+<div id="player" hidden></div>
+<script type="module" src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
